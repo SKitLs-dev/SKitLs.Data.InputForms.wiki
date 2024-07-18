@@ -98,7 +98,11 @@ Declarations, mentioned above, are redundant.
 2. Each created `FieldMapper` has preset map rules:
 
 `BoolDataAttribute` -> `BoolInputPart`
+
 `TextInputAttribute` -> `StringInputPart`
+
 `IntInputAttribute` -> `StringInputPart`
+
 `SelectDataAttribute` -> `BrowseInputPart`
+
 `BrowseDataAttribute` -> `SelectInputPart`
