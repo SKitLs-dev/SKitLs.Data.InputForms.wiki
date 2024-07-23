@@ -79,14 +79,14 @@ public InputForm(T formData, FieldMapper? mapper = null)
 If you would like to update map rules globally - for each creating form - override the global mapper.
 
 ```C#
-FieldMapper.GlobalMapper.ReplaceInputField(typeof(IntInputAttribute), StringInputPart.BuildSelf);
+FieldMapper.GlobalMapper.DeclareInputField(typeof(IntInputAttribute), StringInputPart.BuildSelf, override: true);
 ```
 
 If you would like to update map rules locally - only for a one certain form - create new map, declare rules and pass it via constructor.
 
 ```C#
 var customMapper = new FieldMapper();
-customMapper.ReplaceInputField(typeof(IntInputAttribute), StringInputPart.BuildSelf);
+customMapper.DeclareInputField(typeof(IntInputAttribute), StringInputPart.BuildSelf, override: true);
 ```
 
 # Notes
