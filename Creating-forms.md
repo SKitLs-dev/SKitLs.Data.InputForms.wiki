@@ -250,6 +250,47 @@ In this case, the result will be similar to the previous one:
 _[Back to contents](#Contents)_
 
 
+# Dependents
+
+Form settings also allow you to sign input fields to change data in other fields. For example, for some reason, we want to limit the age of all users with the letter 'j' in their name: they must be older than 24.
+
+To do this, we can use the following construction: add the `DependentReference` attribute to the master field, in which we should specify:
+- Which method would be called when changing the value of the master field
+- Which fields depend on the master field.
+- The Boolean variable in this case indicates whether erroneous input should be ignored. If set to `true`, this method will only be called if the master field value has been successfully updated.
+
+```C#
+public class MyFormData
+{
+    [TextInput()]
+    // Master field (method, ignoreError, [ slaves ])
+    [DependentReference(nameof(OnNamePicked), false, [nameof(Age)])]
+    public string Name { get; set; } = "None";
+
+    [IntInput(18, 99)]
+    public int Age { get; set; } = 18;
+
+    public void OnNamePicked(InputPartBase master, InputPartBase slave)
+    {
+        if (master.InputValue?.ToString()?.Contains('j') ?? false && slave.PropertyInfo.Name == nameof(Age))
+            (slave.Meta as IntInputAttribute)!.MinValue = 24;
+    }
+}
+```
+
+The signature of a called subscriber method consists of two `InputPartBase ` classes: a master, whose value has changed, and a slave (called for each of the slave properties).
+
+In this method, we can influence both fields in the following ways:
+- Change several available properties of the field (see more about [Input Parts], for example, change the current value via InputValue)
+- Update the data of the meta-attribute responsible for generating the input field, for example, update restrictions.
+
+After adding a dependency, the previously written code will be automatically updated:
+
+![Dependent-Update](https://github.com/user-attachments/assets/7ecd598e-2883-4287-a4bb-066adbb33a00)
+
+_[Back to contents](#Contents)_
+
+
 # RU
 
 В этом примере мы создадим просто форму для ввода данных пользователя MyDataForm, которая определяет 3 типа данных: имя пользователя (строка), возраст (число с ограничением от 18 до 99) и профессия пользователя (выбор из списка). Присвоим полям данные по умолчанию для наглядности примера.
@@ -271,5 +312,9 @@ _[Back to contents](#Contents)_
 Кроме того, решение поддерживает локализацию пользовательского вывода. Для этого в конструкторе атрибута ничего не нужно указывать вместо прямого объявления caption и описание.
 
 Чтобы обеспечить правильное разрешение ресурсов локализации, необходимо в папку Ч добавить файл по следующему правилу: {lang}*{name}.json. В этом файле необходимо прописать все требуемые ключи всех форм вашего приложения. Ключи создаются по следующему правилу: {prefix}.{class}.{property}.caption или description. Подробнее о создании файлов локализации можно прочитать на странице проекта. Для нашего примера локализация для английского языка будет выглядеть следующим образом:
+
+Настройки формы также позволяют подписать поля ввода на изменение данных в других полях. Например, по какой-либо причине мы хотим ограничить по возрасту всех пользователей с буквой джей в имени: они должны быть старше 24. Для этого можно использовать следующую конструкцию: в мастер-поле добавим аттрибут Ч, в котором пропишем, какой метод будет вызываться при изменении значения мастер-поля и какие поля зависят от мастер-поля. Булева переменная в данном случае показывает, требуется ли игнорировать ошибочный ввод. Если установлено на истина, то данный метод будет вызыван только если значение мастер-поля было успешно обновлено.
+
+Сигнатура вызываемого метода-подписчика состояит из двух А классов: мастер, чьё значение поменялось, и slave, для каждого из подчинённых свойств. В этом методе мы можем влиять на оба поля следующими способами: изменять все доступные свойства поля (см С, например, изменить текущее значение через InputValue) или обновить данные мета-аттрибута, отвечающего за формирование поля ввода, например, обновить ограничения.
 
 _[Back to contents](#Contents)_
