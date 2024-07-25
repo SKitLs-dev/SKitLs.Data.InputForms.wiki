@@ -1,3 +1,9 @@
+# Contents
+
+- How to create a form and implement input through the console window [here](#Simple-form-Console-IO)
+- Error localization: displaying an error message in the user's language [here](#Errors-Localization)
+- Interface localization: title and description in the user's language [here](#View-Localization)
+
 # Simple form, Console IO
 
 In this example, we will create a simple `MyDataForm` user input form that defines 3 types of data:
@@ -148,24 +154,104 @@ internal class Program
 }
 ```
 
+_[Back to contents](#Contents)_
+
+
 # Localizing Form
 
-Forms support localization (via [SKitLs.Utils.Localizations](https://github.com/SKitLs-dev/SKitLs.Utils.Localizations)). The first and easiest localization to use is error message localization. To use localization capabilities, pass`ILocalizator` when creating a form, or set a static `DefaultLocalizator` property - it will automatically be applied to all created forms.
+## Errors Localization
+
+Forms support localization (via [SKitLs.Utils.Localizations](https://github.com/SKitLs-dev/SKitLs.Utils.Localizations)). The first and easiest localization to use is error message localization. To use localization capabilities, pass `ILocalizator` when creating a form, or set a static `DefaultLocalizator` property - it will automatically be applied to all created forms.
+
+By default, when installing a package, the `Resource/Locals` folder should be created, which will contain localization files. You need to update the "Copy to Output Directory" property to `True` to include the required localizations in the final project. In addition, you can download the [localization source files](https://github.com/SKitLs-dev/SKitLs.Data.InputForms/tree/master/Resources/Locals) yourself if you need more fine-tuning and the ability to edit the files.
 
 ```C#
 var localizator = new StoredLocalizator("Resources/Locals");
 
-MyInputForm = new InputForm<MyFormData>(new(), localizator: localizator);
+MyInputForm = new InputForm<MyFormData>(new(), localizator: localizator, language: LanguageCode.EN);
 
 // OR
 
 InputForm.DefaultLocalizator = localizator;
+InputForm.DefaultLanguage = LanguageCode.EN;
 MyInputForm = new InputForm<MyFormData>(new());
+```
+
+And update the preview method to retrieve localized string instead of `LocalSet`:
+
+```C#
+// Pass null to use the default language, set above
+var errorMessage = field.Preview(value, null);
+if (errorMessage is not null)
+{
+    Console.WriteLine(errorMessage);
+}
+else
+{
+    field.InputValue = value;
+    ok = true;
+}
 ```
 
 ![Form-Localization](https://github.com/user-attachments/assets/1269a8ba-ae64-48c5-80bc-fe586b70e471)
 
+_[Back to contents](#Contents)_
+
+
+## View Localization
+
+The solution supports localization of user output. To do this, you do not need to specify anything in the attribute constructor instead of a direct caption and description declaration. In addition, this code looks neater.
+
+```C#
+public class MyFormData
+{
+    [TextInput()]
+    public string Name { get; set; } = "None";
+
+    [IntInput(18, 99)]
+    public int Age { get; set; } = 18;
+
+    [SelectData(nameof(GetProfessions))]
+    public Profession Profession { get; set; } = Profession.Unknown;
+
+    public List<SelectValue> GetProfessions() => [ new("d", Profession.Doctor), new("f", Profession.Fireman), new("p", Profession.Programmer) ];
+
+    public override string ToString() => $"Name: {Name}\nAge: {Age}\nProfession: {Profession}";
+}
+```
+
+To ensure correct resolution of localization resources, you need to add a file to the `Resources/Locals` folder using the following rule: `{lang}*{name}.json` _(You can read more about creating localization files on the [project page](https://github.com/SKitLs-dev/SKitLs.Utils.Localizations/wiki#Create-Language-Pack))_.
+
+In this file you must register all the required keys for all forms of your application. Keys are created according to the following rule: `{prefix}.{class}.{property}.{caption|description}`.
+
+- The `prefix` is set via `Locals.NamespacePrefix` and is `iforms` by default.
+- The `class` is the name of the form data class this property is used for.
+- The `property` is the name of the property the caption or description is provided for.
+
+For our example, localization for English will look like this:
+
+`Resources/Locals/en-myform.json`
+
+```JSON
+{
+	"iforms.MyFormData.Name.caption": "Name",
+	"iforms.MyFormData.Name.description": "Enter your name",
+	"iforms.MyFormData.Age.caption": "Age",
+	"iforms.MyFormData.Age.description": "Enter your age",
+	"iforms.MyFormData.Profession.caption": "Profession",
+	"iforms.MyFormData.Profession.description": "Select your profession (d - doctor, f - fireman, p - programmer)"
+}
+```
+
+In this case, the result will be similar to the previous one:
+
+![Localized-Form-View](https://github.com/user-attachments/assets/17f943a4-dc23-41a5-8f33-125d941ea2c5)
+
+_[Back to contents](#Contents)_
+
+
 # RU
+
 В этом примере мы создадим просто форму для ввода данных пользователя MyDataForm, которая определяет 3 типа данных: имя пользователя (строка), возраст (число с ограничением от 18 до 99) и профессия пользователя (выбор из списка). Присвоим полям данные по умолчанию для наглядности примера.
 
 Теперь если мы создадим форму на основе MyFormData и выедем её свойства, то мы увидим, что они идентичны свойствам класса данных формы.
@@ -179,3 +265,11 @@ MyInputForm = new InputForm<MyFormData>(new());
 Данное ограничение нужно для того, чтобы не нарушить целостность исходных данных в процессе ввода новых данных. Чтобы обновить исходные данные вызовите метод Ч, который вернёт вам оригинальный класс с обновлёнными данными. После этого его можно сохранить или передать дальше в код.
 
 Формы поддерживают локализацию. Первая и самая простая для применения локализация - локализация сообщений об ошибке. Чтобы использовать возможности локализация, задайте Л при создании формы, либо задайте статичное свойство ДЛ - оно автоматически будет применятся ко всем создаваемым формам.
+
+По умолчанию при установки пакета должна создаться папка Ресурсес/Locals, которая будет содержать файлы локализации. Вам необходимо обновить свойство "Копировать в выходной каталог" на Истина, чтобы включить требуемые локализации в итоговый проект. Кроме того, вы можете самостоятельно скачать исходные файлы локализации, если вам нужна более тонкая настройка и возможность редактирования файлов.
+
+Кроме того, решение поддерживает локализацию пользовательского вывода. Для этого в конструкторе атрибута ничего не нужно указывать вместо прямого объявления caption и описание.
+
+Чтобы обеспечить правильное разрешение ресурсов локализации, необходимо в папку Ч добавить файл по следующему правилу: {lang}*{name}.json. В этом файле необходимо прописать все требуемые ключи всех форм вашего приложения. Ключи создаются по следующему правилу: {prefix}.{class}.{property}.caption или description. Подробнее о создании файлов локализации можно прочитать на странице проекта. Для нашего примера локализация для английского языка будет выглядеть следующим образом:
+
+_[Back to contents](#Contents)_
