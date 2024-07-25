@@ -1,8 +1,10 @@
 # Contents
 
-- How to create a form and implement input through the console window [here](#Simple-form-Console-IO)
-- Error localization: displaying an error message in the user's language [here](#Errors-Localization)
-- Interface localization: title and description in the user's language [here](#View-Localization)
+- How to create a form and implement input through the console window [link](#Simple-form-Console-IO)
+- Error localization: displaying an error message in the user's language [link](#Errors-Localization)
+- Interface localization: title and description in the user's language [link](#View-Localization)
+- Subscribe to input update: setting up dependencies [link](#Dependents)
+
 
 # Simple form, Console IO
 
