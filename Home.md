@@ -3,7 +3,10 @@ Welcome to the SKitLs.Data.InputForms wiki!
 # Contents
 
 - [Classes brief](#Classes-Brief)
-
+  - [Form class](#The-Form-class)
+  - [Data Attributes](#Data-Attributes)
+  - [Input Parts](#Input-Parts)
+  - [Fields Mapper](#Fields-Mapper)
 
 # Classes brief
 
@@ -50,7 +53,7 @@ The input field class allows you to check the correctness of the input using `Pr
 
 _[Back to contents](#Contents)_
 
-## Field Mapper
+## Fields Mapper
 
 To map a data attribute to an input field, a `FieldMapper` class is used. It stores a set of mapping rules. You can add your own input rules using the `DeclareInputField()` method. List of predefined mapping rules:
 
@@ -59,6 +62,8 @@ To map a data attribute to an input field, a `FieldMapper` class is used. It sto
 - IntInputAttribute -> StringInputPart
 - SelectDataAttribute -> SelectInputPart
 - BrowseDataAttribute -> BrowseInputPart
+
+_[Back to contents](#Contents)_
 
 
 # RU
