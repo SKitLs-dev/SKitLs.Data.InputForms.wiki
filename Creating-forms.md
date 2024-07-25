@@ -283,7 +283,7 @@ public class MyFormData
 The signature of a called subscriber method consists of two `InputPartBase ` classes: a master, whose value has changed, and a slave (called for each of the slave properties).
 
 In this method, we can influence both fields in the following ways:
-- Change several available properties of the field (see more about [Input Parts], for example, change the current value via InputValue)
+- Change several available properties of the field (see more about [Input Parts](#https://github.com/SKitLs-dev/SKitLs.Data.InputForms/wiki#Input-Parts), for example, change the current value via InputValue)
 - Update the data of the meta-attribute responsible for generating the input field, for example, update restrictions.
 
 After adding a dependency, the previously written code will be automatically updated:
