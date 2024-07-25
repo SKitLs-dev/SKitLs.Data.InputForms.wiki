@@ -82,6 +82,8 @@ In this case, the I/O in the console will look like this.
 
 ![Input-Example](https://github.com/user-attachments/assets/b14c58c4-f93f-4435-93fc-0dbe4f3be645)
 
+[Localizing Error Messages](#Localizing-Form)
+
 Please note that after directly entering data, only the fields of the input form are updated, while the original data remains unchanged.
 
 This restriction is necessary in order not to violate the integrity of the original data in the process of entering new data. To update the original data, call the `T ApplyChanges()` method, which will return you the original class with the updated data. After that, it can be saved or passed further into the code.
@@ -146,6 +148,23 @@ internal class Program
 }
 ```
 
+# Localizing Form
+
+Forms support localization (via [SKitLs.Utils.Localizations](https://github.com/SKitLs-dev/SKitLs.Utils.Localizations)). The first and easiest localization to use is error message localization. To use localization capabilities, pass`ILocalizator` when creating a form, or set a static `DefaultLocalizator` property - it will automatically be applied to all created forms.
+
+```C#
+var localizator = new StoredLocalizator("Resources/Locals");
+
+MyInputForm = new InputForm<MyFormData>(new(), localizator: localizator);
+
+// OR
+
+InputForm.DefaultLocalizator = localizator;
+MyInputForm = new InputForm<MyFormData>(new());
+```
+
+![Form-Localization](https://github.com/user-attachments/assets/1269a8ba-ae64-48c5-80bc-fe586b70e471)
+
 # RU
 В этом примере мы создадим просто форму для ввода данных пользователя MyDataForm, которая определяет 3 типа данных: имя пользователя (строка), возраст (число с ограничением от 18 до 99) и профессия пользователя (выбор из списка). Присвоим полям данные по умолчанию для наглядности примера.
 
@@ -158,3 +177,5 @@ internal class Program
 
 Обратите внимание, что после непосредственного ввода данных обновляются только поля формы ввода, при этом исходные данные остаются неизменными.
 Данное ограничение нужно для того, чтобы не нарушить целостность исходных данных в процессе ввода новых данных. Чтобы обновить исходные данные вызовите метод Ч, который вернёт вам оригинальный класс с обновлёнными данными. После этого его можно сохранить или передать дальше в код.
+
+Формы поддерживают локализацию. Первая и самая простая для применения локализация - локализация сообщений об ошибке. Чтобы использовать возможности локализация, задайте Л при создании формы, либо задайте статичное свойство ДЛ - оно автоматически будет применятся ко всем создаваемым формам.
